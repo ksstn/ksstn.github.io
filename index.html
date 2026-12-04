@@ -1,246 +1,188 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ksstn | Home</title>
-    <link rel="icon" type="image/png" href="logo.png">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Poppins:wght@400;500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Kristine Ann Maglinao, IT support and digital designer.">
+  <title>Ksstn | Home</title>
+  <link rel="icon" type="logo.png" href="images/Logo-black.png">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/splash.css">
+
+  <!-- Show the splash on a fresh load or a page reload, but skip it when arriving from another page of this site (nav bar clicks, back/forward) -->
+  <script>
+    (function () {
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        var type = nav ? nav.type : "navigate";
+        var internal = document.referrer && new URL(document.referrer).origin === location.origin;
+        if (type === "back_forward" || (type !== "reload" && internal)) {
+          document.documentElement.classList.add("no-intro");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary position-sticky top-0">
-        <div class="container-fluid">
-            <a class="navbar-brand ms-2">
-                <img src="logo.png" alt="KSSTN Logo" width="40" height="40">
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse ms-2" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="works.html">Works</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="CV.html">CV</a>
-                    </li>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="Contacts.html">Contacts</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
+  <!-- Splash intro -->
+  <div class="splash" id="splash" data-testid="splash-intro">
+    <div class="splash-inner">
+      <img src="images/Logo.png" alt="KSSTN logo" class="splash-logo">
+      <span class="splash-line"></span>
+      <p class="splash-letters" aria-label="KSSTN">
+        <span class="splash-letter" aria-hidden="true" style="animation-delay:1.15s">K</span>
+        <span class="splash-letter" aria-hidden="true" style="animation-delay:1.24s">S</span>
+        <span class="splash-letter" aria-hidden="true" style="animation-delay:1.33s">S</span>
+        <span class="splash-letter" aria-hidden="true" style="animation-delay:1.42s">T</span>
+        <span class="splash-letter" aria-hidden="true" style="animation-delay:1.51s">N</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-nav" id="siteNav">
+    <nav class="navbar navbar-expand-lg container">
+      <a class="navbar-brand" href="index.html" aria-label="KSSTN home">
+        <img src="images/Logo.png" alt="" width="36" height="36">
+        <span>KSSTN</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto" data-nav></ul>
+      </div>
     </nav>
+  </header>
 
-    <!-- hero section -->
-    <div class="container-fluid p-0">
-        <div class="hero">
-            <div class="container h-100 d-flex justify-content-center">
-                <div class="hero-content text-center w-100">
-                    <div class="banner-title" data-text="KSSTN">KSSTN</div>
-                    <a class="btn hero-btn btn-m rounded-pill px-4 fw-bold" href="#contact">Contact me</a>
-                </div>
-            </div>
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-tagline" data-hero>
+            DESIGN WITH PURPOSE.<br><br>
+            Creating digital experiences<br>where creativity meets functionality.
+          </p>
+          <div class="hero-main">
+            <h1 class="hero-title" data-hero style="font-family:'Bruno Ace SC',sans-serif;font-weight:700;font-size:clamp(2.25rem,8vw,96px)">UI/UX &amp; Graphics<br>Designer</h1>
+            <a class="btn-outline-red" href="#contacts" data-hero>Contact me</a>
+          </div>
         </div>
-    </div>
-
-    <!-- about section -->
-    <section class="about-section px-4 p-5" id="about">
-        <div class="container">
-            <h2 class="fw-bold py-4 text-center" style="font-family: 'Audiowide', sans-serif;">ABOUT ME</h2>
-            <div class="row align-items-center justify-content-center glass-container p-4">
-                <div class="col-lg-7 col-md-12 about-text text-sm-start text-center">
-                    
-                    <h1>KRISTINE ANN MAGLINAO</h1>
-                    <h4>Aspiring web developer & graphic designer</h4>
-                    <p>
-                        <b>Stop Wishing, Start Building. </b>
-                        Welcome to my digital space! I'm Ksstn, an aspiring Information Technology student at PUP Sto. Tomas, 
-                        dedicated to honing my skills in both development and design. While my IT studies provide a solid technical base, 
-                        I am driven to deepen my expertise in responsive front-end development, UI/UX design, and brand identity creation. 
-                        I approach every project with a passion for learning and a balance of creativity and functionality. This portfolio 
-                        reflects my growth and showcases the real-world projects that mark my journey toward becoming a skilled and well-rounded 
-                        creative developer. Let's build something amazing together!
-                    </p>
-                </div>
-                <div class="col-lg-3 col-md-8 col-sm-10 text-center mb-2 m-5 about-image">
-                    <img src="Ellipse.png" alt="Kristine Ann Maglinao" class="img-fluid shadow-lg">
-                </div>
-            </div>
-        </div>
+        <img class="hero-photo" data-hero src="images/profile/hero.png" alt="Portrait of Kristine Ann Maglinao">
+      </div>
     </section>
 
-    <!-- service section -->
-    <section class="services-section py-8 p-5 pb-5">
-        <div class="container text-center text-white px-1">
-            <h2 class="mb-5 fw-bold py-3" style="font-family: 'Audiowide', sans-serif;">BEST SERVICES</h2>
-            <div class="row gy-4">
-                <div class="col-md-4">
-                    <i class="bi bi-code-slash fs-1 mb-2"></i>
-                    <h5 class="fw-bold">Web Development</h5>
-                    <p class="text-white-50">I develop responsive, user-friendly, and clean code websites using modern
-                        coding languages and frameworks, ensuring a seamless experience across all devices.</span></p>
-                </div>
-                <div class="col-md-4">
-                    <i class="bi bi-lightbulb fs-1 mb-2"></i>
-                    <h5 class="fw-bold">Graphic Designing</h5>
-                    <p class="text-white-50">I utilize expertise in typography, color theory, and layout to produce
-                        visually compelling and strategically effective graphics across all print and digital platforms.
-                    </p>
-                </div>
-                <div class="col-md-4">
-                    <i class="bi bi-plus-lg fs-1 mb-2"></i>
-                    <h5 class="fw-bold">Logo Designing</h5>
-                    <p class="text-white-50">Transform your vision into a memorable, custom logo that captures your
-                        brand's essence and resonates with your audience.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" data-marquee></div></div>
 
-    <!-- featured project section -->
-    <section class="feature-project-section text-center text-white py-4 mt-4">
-        <div class="container">
-            <h2 class="fw-bold mb-5 mt-3" style="font-family: 'Audiowide', sans-serif;">FEATURED PROJECTS</h2>
-            <div id="featureProjectCarousel" class="carousel slide" data-bs-ride="carousel">
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <a href="https://ksstn.github.io/iphone.pj" target="_blank" class="feature-link">
-                            <div class="feature-img-wrapper ">
-                                <img src="iphone-13.jpg" class="d-block w-100" alt="Project 1">
-                                <div class="feature-overlay">
-                                    <h5>iPhone 13 </h5>
-                                    <p>Specification website for iPhone 13</p>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="carousel-item">
-                        <a href="https://ksstn.github.io/singapore.pj/"  target="_blank" class="feature-link">
-                            <div class="feature-img-wrapper">
-                                <img src="Singapore.jpg" class="d-block w-100" alt="Project 2">
-                                <div class="feature-overlay">
-                                    <h5>singapore</h5>
-                                    <p>Explore singapore</p>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="carousel-item">
-                        <a href="works.html" class="feature-link">
-                            <div class="feature-img-wrapper">
-                                <img src="project3.jpg" class="d-block w-100" alt="Project 3">
-                                <div class="feature-overlay">
-                                    <h5>Project Title 3</h5>
-                                    <p>Brief description of Project 3.</p>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- footer section -->
-    <footer class="contact-section py-8 p-5 pb-5 mt-5">
-        <div class="container text-center text-white px-1">
-            <div class="row gy-4">
-                <div class="Logo-end p-2 col-md-3">
-                    <a> <img src="logo.png" alt="KSSTN Logo" width="60" height="60" class="mb-1">KSSTN </a>
-                </div>
-                <div class="contact col-md-3">
-                    <hr class="w-100 clearfix d-md-none">
-                    <h5 class="fw-bold">WEBSITES</h5>
-                    <p>
-                        <a class="info text-white"> Lorem </a>
-                    </p>
-                    <p>
-                        <a class="info text-white"> Lorem </a>
-                    </p>
-                    <p>
-                        <a class="info text-white"> Lorem </a>
-                    </p>
-                </div>
-                <div class="contact col-md-3">
-                    <hr class="w-100 clearfix d-md-none">
-                    <h5 class="fw-bold">BRANDS</h5>
-                    <p>
-                        <a class="info text-white"> Lorem </a>
-                    </p>
-                    <p>
-                        <a class="info text-white"> Lorem </a>
-                    </p>
-                    <p>
-                        <a class="info text-white"> Lorem </a>
-                    </p>
-                </div>
-                <hr class="w-100 clearfix d-md-none">
-                <div class="contact col-md-3">
-                    <h5 class="fw-bold">CONTACTS</h5>
-                    <p class=" info text-white">
-                        <i class="bi bi-envelope-fill me-2"> <a>kristineannmaglinao@gmail.com</a>
-                        </i>
-                    </p>
-                    <p class=" info text-white">
-                        <i class="bi bi-telephone-fill me-2"> <a>+639 26 708 4699</a>
-                        </i>
-                    </p>
-                    <p class=" info text-white">
-                        <i class="bi bi-geo-alt-fill me-2"> <a> Batangas, Philippines</a>
-                        </i>
-                    </p>
-                </div>
-            </div>
-  <section class="p-3 pt-0">
-    <hr class="mt-4">
-    <div class="d-flex justify-content-between align-items-center">
-        
-        <div class="p-3"> 
-            <p class="mb-0 text-start">
-                &copy; 2025 Copyright: <a class="text-white text-decoration-none" href="https://github.com/ksstn">ksstn.github.io</a>
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about reveal">
+          <img class="about-photo" src="images/profile/me.jpeg" alt="Kristine Ann Maglinao" loading="lazy">
+          <div class="about-body">
+            <h2 class="about-name">Kristine Ann Maglinao</h2>
+            <p class="about-role">IT Support &amp; Digital Designer</p>
+            <p class="about-text">
+              I&rsquo;m a 4th-year Information Technology student at Polytechnic University of the
+              Philippines &ndash; Sto. Tomas. I support IT needs, design digital interfaces, and build
+              web experiences with a focus on clean, engaging, and user-centered outcomes. I enjoy turning
+              ideas into visually meaningful solutions while continuously learning and exploring new
+              creative possibilities.
             </p>
+          </div>
         </div>
-        
-        <div>
-            <a class="btn btn-md btn-outline-secondary rounded-circle m-1" role="button" href="https://github.com" aria-label="GitHub">
-                <i class="bi bi-github"></i>
-            </a>
-            <a class="btn btn-md btn-outline-secondary rounded-circle m-1" role="button" href="https://instagram.com" aria-label="Instagram">
-                <i class="bi bi-instagram"></i>
-            </a>
-            <a class="btn btn-md btn-outline-secondary rounded-circle m-1" role="button" href="https://twitter.com" aria-label="X">
-                <i class="bi bi-twitter-x"></i>
-            </a>
-            <a class="btn btn-md btn-outline-secondary rounded-circle m-1" role="button" href="https://facebook.com" aria-label="Facebook">
-                <i class="bi bi-facebook"></i>
-            </a>
-        </div> 
-        
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section class="section" id="tools">
+      <div class="container">
+        <h2 class="section-title reveal">Tools &amp; Technologies</h2>
+        <div class="panel reveal" data-tools></div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <h2 class="section-title reveal">What I Do</h2>
+        <div class="row g-4 justify-content-center" data-services></div>
+      </div>
+    </section>
+
+    <!-- Featured works -->
+    <section class="section" id="works">
+      <div class="container">
+        <h2 class="section-title reveal">Featured Works</h2>
+        <p class="section-sub reveal">Selected explorations in web design &amp; development.</p>
+        <div class="row g-4" data-works></div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <h2 class="section-title reveal">Contacts</h2>
+        <div class="row g-5">
+          <div class="col-md-6 reveal">
+            <p class="muted">Have a question?<br>Feel free to contact me!</p>
+            <ul class="contact-list" data-contact></ul>
+            <div class="socials" data-socials></div>
+          </div>
+          <div class="col-md-6 reveal">
+            <form id="contactForm" novalidate>
+              <div class="field">
+                <label class="visually-hidden" for="name">Name</label>
+                <input id="name" name="name" type="text" placeholder="Name" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label class="visually-hidden" for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="Email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label class="visually-hidden" for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Message" required></textarea>
+              </div>
+              <button class="btn-outline-red" type="submit">Send message</button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="marquee marquee-red" aria-hidden="true"><div class="marquee-track" data-marquee></div></div>
+    <div class="container text-center">
+      <p class="footer-name">Kristine Ann Maglinao</p>
+      <ul class="footer-nav" data-nav-footer></ul>
+      <div class="footer-bar">
+        <span>&copy; <span data-year>2025</span> ksstn All rights reserved</span>
+        <span class="footer-share">Share <i class="footer-line"></i><span class="socials" data-socials></span></span>
+        <a href="https://ksstn.github.io">ksstn.github.io</a>
+      </div>
+      <button type="button" id="replay-intro" class="replay-intro">Replay intro</button>
     </div>
-</section>
-        </div>
-    </footer>
+  </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+          crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/splash.js"></script>
 </body>
-
 </html>

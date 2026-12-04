@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Kristine Ann Maglinao, IT support and digital designer.">
+  <title>Ksstn | Arts</title>
+  <link rel="icon" type="image/png" href="images/Logo-black.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <header class="site-nav" id="siteNav">
+    <nav class="navbar navbar-expand-lg container">
+      <a class="navbar-brand" href="index.html" aria-label="KSSTN home">
+        <img src="images/logo.png" alt="" width="36" height="36">
+        <span>KSSTN</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto" data-nav></ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero" id="top">
+      <div class="container page-hero-inner">
+        <span class="page-eyebrow" data-hero>The</span>
+        <h1 class="page-title" data-hero>Artistry</h1>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" data-marquee></div></div>
+
+    <div class="container">
+      <section class="collection reveal" id="collection" aria-labelledby="collectionTitle">
+        <header class="collection-head">
+          <div>
+            <span class="eyebrow">Portfolio / Selected arts</span>
+            <h2 class="collection-title" id="collectionTitle">Selected arts</h2>
+          </div>
+          <span class="collection-count" data-count></span>
+        </header>
+
+        <nav class="filters" data-filters aria-label="Filter artworks"></nav>
+
+        <div class="masonry" data-arts></div>
+
+        <footer class="collection-foot">
+          <span class="eyebrow-muted">Project archive</span>
+          <nav class="pagination" data-pagination aria-label="Artwork pages"></nav>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Artwork preview">
+    <button type="button" class="lightbox-close" aria-label="Close preview"><i class="bi bi-x-lg"></i></button>
+    <img src="" alt="">
+    <p class="lightbox-caption"></p>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="marquee marquee-red" aria-hidden="true"><div class="marquee-track" data-marquee></div></div>
+    <div class="container text-center">
+      <p class="footer-name">Kristine Ann Maglinao</p>
+      <ul class="footer-nav" data-nav-footer></ul>
+      <div class="footer-bar">
+        <span>&copy; <span data-year>2025</span> ksstn All rights reserved</span>
+        <span class="footer-share">Share <i class="footer-line"></i><span class="socials" data-socials></span></span>
+        <a href="https://ksstn.github.io">ksstn.github.io</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+          crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/arts.js"></script>
+</body>
+</html>
