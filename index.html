@@ -5,15 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio of Kristine Ann Maglinao, IT support and digital designer.">
   <title>Ksstn | Home</title>
-  <link rel="icon" type="logo.png" href="images/Logo-black.png">
+  <link rel="icon" type="image/png" href="images/Logo-black.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@200;300;400;500&family=Sixtyfour&family=Roboto+Condensed:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/about-tools.css">
+  <link rel="stylesheet" href="css/services.css">
   <link rel="stylesheet" href="css/splash.css">
 
   <!-- Show the splash on a fresh load or a page reload, but skip it when arriving from another page of this site (nav bar clicks, back/forward) -->
@@ -87,36 +89,55 @@
     <!-- About -->
     <section class="section" id="about">
       <div class="container">
-        <div class="about reveal">
-          <img class="about-photo" src="images/profile/me.jpeg" alt="Kristine Ann Maglinao" loading="lazy">
-          <div class="about-body">
-            <h2 class="about-name">Kristine Ann Maglinao</h2>
-            <p class="about-role">IT Support &amp; Digital Designer</p>
-            <p class="about-text">
+        <div class="sec-head reveal">
+          <span class="sec-label">About</span>
+          <h2 class="sec-title">Hey there, it&rsquo;s me!</h2>
+        </div>
+        <div class="about-wrap reveal">
+          <div class="about-media">
+            <img src="images/profile/me.jpeg" alt="Kristine Ann Maglinao" loading="lazy">
+          </div>
+          <div class="about-card">
+            <h3 class="about-card-name">Kristine Ann Maglinao</h3>
+            <p class="about-card-role" data-typewriter data-words="UI/UX Designer|Logo Designer|IT Support|Data Analyst"
+               aria-label="Aspiring UI/UX Designer, Logo Designer, IT Support, Data Analyst">
+              <span aria-hidden="true">Aspiring </span><span class="typed" data-typed aria-hidden="true">UI/UX Designer</span><span class="type-cursor" aria-hidden="true"></span>
+            </p>
+            <p class="about-card-text">
               I&rsquo;m a 4th-year Information Technology student at Polytechnic University of the
-              Philippines &ndash; Sto. Tomas. I support IT needs, design digital interfaces, and build
-              web experiences with a focus on clean, engaging, and user-centered outcomes. I enjoy turning
-              ideas into visually meaningful solutions while continuously learning and exploring new
+              Philippines &ndash; Sto. Tomas. I&rsquo;m passionate about UI/UX and graphic design, with a
+              focus on creating clean, engaging, and user-centered digital experiences. I enjoy turning
+              ideas into visually meaningful designs while continuously learning and exploring new
               creative possibilities.
             </p>
+            <ul class="about-card-contact" data-about-contact></ul>
           </div>
         </div>
+        <hr class="sec-divider">
       </div>
     </section>
 
     <!-- Tools -->
     <section class="section" id="tools">
       <div class="container">
-        <h2 class="section-title reveal">Tools &amp; Technologies</h2>
-        <div class="panel reveal" data-tools></div>
+        <div class="sec-head reveal">
+          <span class="sec-label">Stack</span>
+          <h2 class="sec-title">Tools &amp; Technologies</h2>
+        </div>
+        <div class="stack-grid reveal" data-tools></div>
+        <hr class="sec-divider">
       </div>
     </section>
 
     <!-- Services -->
     <section class="section" id="services">
       <div class="container">
-        <h2 class="section-title reveal">What I Do</h2>
-        <div class="row g-4 justify-content-center" data-services></div>
+        <div class="sec-head reveal">
+          <span class="sec-label">Services</span>
+          <h2 class="sec-title">What I do</h2>
+        </div>
+        <div class="svc-grid" data-services></div>
+        <hr class="sec-divider">
       </div>
     </section>
 

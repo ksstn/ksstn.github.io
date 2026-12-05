@@ -1,6 +1,7 @@
 /* ==========================================================
    KSSTN Portfolio
    1. Tokens  2. Base  3. Components  4. Sections  5. Motion
+   (About and Tools & Technologies live in css/about-tools.css)
    ========================================================== */
 
 /* 1. Tokens */
@@ -85,27 +86,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   margin-bottom: 1.5rem;
 }
 .section-sub { color: var(--muted); font-size: .75rem; margin: -.75rem 0 1.5rem; }
-
-.panel {
-  padding: clamp(1rem, 2.5vw, 1.75rem);
-  background: var(--panel);
-  background-image: var(--grain);
-  border-radius: 10px;
-}
-.panel-label { font: 400 .7rem/1.4 var(--font); text-transform: uppercase; margin: 0 0 .9rem; }
-.tool-group + .tool-group { margin-top: 1.5rem; }
-.tool-list { display: flex; flex-wrap: wrap; gap: .9rem; }
-
-.tool {
-  width: 88px; padding: .75rem .4rem;
-  display: flex; flex-direction: column; align-items: center; gap: .5rem;
-  font-size: .58rem; text-transform: uppercase;
-  border: 1px solid var(--red-500);
-  border-radius: var(--radius);
-  transition: transform .3s var(--ease), background .3s var(--ease);
-}
-.tool img { width: 44px; height: 44px; object-fit: contain; }
-.tool:hover { transform: translateY(-4px); background: rgba(176, 16, 16, .18); }
 
 /* Live site preview (scaled iframe, set up in main.js) */
 .preview { position: relative; width: 100%; height: 100%; overflow: hidden; background: #262626; transition: transform .6s var(--ease); }
@@ -204,36 +184,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   .hero-copy { gap: 2rem; padding-bottom: 0; }
   .hero-photo { position: relative; height: auto; width: 100%; max-width: 300px; margin: 1.5rem auto 0; }
 }
-
-/* About: photo + text on one grid so both sit on the same centre line */
-.about {
-  display: grid;
-  grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1.5rem, 5vw, 4rem);
-}
-.about-photo { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; }
-.about-name { font: 700 1rem/1.3 var(--font); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 .25rem; }
-.about-role { color: var(--muted); font-size: .9rem; margin: 0 0 1.25rem; }
-.about-text { color: #e2dada; max-width: 58ch; margin: 0; }
-@media (max-width: 767.98px) {
-  .about { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .about-photo { max-width: 240px; }
-}
-
-/* Services */
-.service {
-  height: 100%; padding: 1.25rem 1rem 1.5rem; text-align: center;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: rgba(0, 0, 0, .15);
-  transition: transform .3s var(--ease), border-color .3s var(--ease);
-}
-.service:hover { transform: translateY(-6px); border-color: var(--red-400); }
-.service-index { display: block; text-align: left; color: var(--red-400); font-size: .65rem; line-height: 1; }
-.service i { display: block; font-size: 2rem; line-height: 1; margin: .75rem 0 .9rem; }
-.service h3 { font: 700 .7rem/1.4 var(--font); text-transform: uppercase; margin: 0 0 .5rem; }
-.service p { font-size: .68rem; line-height: 1.6; color: #e2dada; margin: 0; }
 
 /* Works */
 .work { display: block; }
