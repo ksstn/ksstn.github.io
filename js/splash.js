@@ -19,7 +19,7 @@
   }
 
   if (document.documentElement.classList.contains("no-intro")) {
-    splash.remove(); // arrived from another page of the site: no intro
+    splash.remove(); // arrived from another page of the site: no intro 
   } else {
     bind(splash);
   }

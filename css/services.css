@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;800;900&family=Mrs+Saint+Delafield&display=swap");
 
 #services {
-  /* same scale as the contact section: design px (1778px wide) x .90 */
+  /* same scale as the contact section: design px (1778px wide) x .90 */ 
   --s: calc(min(100vw / 1778, 1.08px) * .90);
   --svc-red: #a60c0c;
   --svc-white: #faf7f0;

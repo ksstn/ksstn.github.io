@@ -1,4 +1,4 @@
-/* CV page: renders education and certifications from data.js. */
+/* CV page: renders education and certifications from data.js. */ 
 (() => {
   const { $, render, delay, initReveal } = window.KS;
   const { cv } = window.SITE;

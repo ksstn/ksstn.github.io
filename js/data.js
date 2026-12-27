@@ -1,4 +1,4 @@
-/* Site content. Edit here; no markup changes needed. */
+/* Site content. Edit here; no markup changes needed. */ 
 const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
 
 /* Icon helpers. Every tool uses a full-colour icon. */

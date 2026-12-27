@@ -81,7 +81,7 @@
     lenis.scrollTo(0);
   });
 
-  /* Contact modal */
+  /* Contact modal */ 
   const modal = $("[data-modal]");
   $("[data-wk-contact]").innerHTML = window.SITE.contact.map((c) => `
     <li><i class="bi ${c.icon}" aria-hidden="true"></i>${c.href ? `<a href="${c.href}">${c.text}</a>` : c.text}</li>`).join("");

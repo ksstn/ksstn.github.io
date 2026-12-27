@@ -99,7 +99,7 @@
     sections.forEach((s) => spy.observe(s));
   }
 
-  // Close the mobile menu after choosing a link
+  // Close the mobile menu after choosing a link 
   const menu = $("#navMenu");
   links.forEach((l) => l.addEventListener("click", () => {
     if (menu.classList.contains("show")) bootstrap.Collapse.getOrCreateInstance(menu).hide();

@@ -1,4 +1,4 @@
-/* Works page only */
+/* Works page only */ 
 .wk, .wk-foot {
   --ink: #262626; --red: #a60c0c; --cream: #faf7f0; --line: #d8d0c8;
   --side: max(20px, 5.4vw, (100% - 1390px) / 2);

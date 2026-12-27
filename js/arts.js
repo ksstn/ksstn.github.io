@@ -1,4 +1,4 @@
-/* Arts page: category filter, paginated masonry gallery, lightbox. */
+/* Arts page: category filter, paginated masonry gallery, lightbox. */ 
 (() => {
   const { $, pad, delay, initReveal, pagerHtml } = window.KS;
   const { artworks, artCategories } = window.SITE;

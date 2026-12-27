@@ -2,7 +2,7 @@
    Contacts (css/contact.css)
    Load after css/about-tools.css.
    Every size is "design px x --u", measured from a 1778px-wide design,
-   so the whole section scales as one piece.
+   so the whole section scales as one piece. 
    ========================================================== */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;900&display=swap");
 

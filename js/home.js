@@ -1,4 +1,4 @@
-/* Home page only: about contacts, tools, services, featured works, contacts. */
+/* Home page only: about contacts, tools, services, featured works, contacts. */ 
 (() => {
   const { $, $$, render, attrs, delay, pad, initReveal, preview, fitPreviews } = window.KS;
   const { tools, services, projects, artworks, contact } = window.SITE;
