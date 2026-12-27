@@ -1,7 +1,7 @@
-/* Home page only: about contacts, tools, services, featured works, contact form. */
+/* Home page only: about contacts, tools, services, featured works, contacts. */
 (() => {
   const { $, $$, render, attrs, delay, pad, initReveal, preview, fitPreviews } = window.KS;
-  const { tools, services, projects, contact } = window.SITE;
+  const { tools, services, projects, artworks, contact } = window.SITE;
 
   const contactItems = contact.map((c) => `
     <li><i class="bi ${c.icon}" aria-hidden="true"></i>
@@ -46,16 +46,43 @@
     if (item && !wasActive) item.classList.add("is-active");
   });
 
-  /* Services: hover or tap a card to turn it bright red with a running top line */
+  /* Services: numbered list; hover, focus or tap makes a row grow and turn red */
+  /* One line icon per service, matched by the "icon" name in data.js */
+  const svcShapes = {
+    "bi-vector-pen": `<path d="M25 6c-9 10-17 20-17 31 0 9 8 15 17 15s17-6 17-15C42 26 34 16 25 6Z" transform="translate(4 2) scale(.84)"/>
+      <ellipse cx="25" cy="101" rx="14" ry="53"/>
+      <path d="M52 22c30-14 66 6 66 40s-34 55-66 40"/>
+      <rect x="75" y="65" width="80" height="85" rx="18"/>`,
+    "bi-code-slash": `<rect x="8" y="20" width="144" height="120" rx="18"/>
+      <path d="M8 52h144M28 36h2M48 36h2M54 74 34 96l20 22M106 74l20 22-20 22M90 70l-20 52"/>`,
+    "bi-phone": `<rect x="40" y="6" width="80" height="148" rx="18"/>
+      <path d="M68 26h24M72 134h16"/>`,
+    "bi-bar-chart-line": `<path d="M10 10v140h140M42 124V98M78 124V76M114 124V90M38 66l36-30 36 18 36-38M122 16h24v24"/>`,
+    "bi-headset": `<path d="M24 92V74a56 56 0 0 1 112 0v18"/>
+      <rect x="14" y="82" width="30" height="48" rx="12"/>
+      <rect x="116" y="82" width="30" height="48" rx="12"/>
+      <path d="M131 130c0 14-14 20-40 20"/>
+      <rect x="66" y="141" width="26" height="14" rx="7"/>`,
+  };
+  const svcIcon = (name) => `<svg class="svc-icon" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="9"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svcShapes[name] || ""}</svg>`;
   render("[data-services]", services.map((s, i) => `
-    <article class="svc reveal" ${delay(i)} tabindex="0">
-      <div class="svc-top">
-        <i class="bi ${s.icon}" aria-hidden="true"></i>
+    <li class="svc-item reveal" ${delay(i)}>
+      <div class="svc" tabindex="0">
         <span class="svc-num">${pad(i + 1)}</span>
+        ${svcIcon(s.icon)}
+        <div>
+          <h3 class="svc-title">${s.title}</h3>
+          <p class="svc-text">${s.text}</p>
+        </div>
       </div>
-      <h3 class="svc-title">${s.title}</h3>
-      <p class="svc-text">${s.text}</p>
-    </article>`).join(""));
+    </li>`).join(""));
+
+  /* Side strips: two identical halves so the loop has no seam */
+  const stripWords = ["UI/UX Designer", "Graphics Designer", "Web Development", "Logo Designer"];
+  const stripSet = stripWords.map((w) => `<span>${w}</span><b>&#10022;</b>`).join("");
+  const stripHalf = `<div class="vstrip-group">${stripSet.repeat(3)}</div>`;
+  render("[data-vstrip]", stripHalf + stripHalf);
 
   const activateCard = (card) => {
     const was = card && card.classList.contains("is-active");
@@ -63,82 +90,74 @@
     if (card && !was) card.classList.add("is-active");
   };
   document.addEventListener("click", (e) => activateCard(e.target.closest(".svc")));
-  /* Mouse hover is also applied by script, as a backup to the CSS :hover rule */
-  document.addEventListener("pointerover", (e) => {
-    if (e.pointerType === "touch") return;
-    const card = e.target.closest(".svc");
-    $$(".svc.is-hover").forEach((c) => { if (c !== card) c.classList.remove("is-hover"); });
-    if (card) card.classList.add("is-hover");
-  });
-  document.addEventListener("pointerleave", () => $$(".svc.is-hover").forEach((c) => c.classList.remove("is-hover")), true);
   document.addEventListener("keydown", (e) => {
     const card = e.target.closest && e.target.closest(".svc");
     if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); activateCard(card); }
   });
 
-  render("[data-works]", projects.slice(0, 3).map((p, i) => `
-    <div class="col-md-4 reveal" ${delay(i)}>
-      <a class="work" href="${p.live}"${attrs(p.live)}>
-        <div class="work-thumb">${preview(p.live, p.title)}</div>
-        <span class="work-tag">${p.tag}</span>
-        <h3 class="work-title">${p.title}</h3>
-      </a>
-    </div>`).join(""));
+  /* Projects: two card stacks that switch with the arrows or a swipe */
+  const SHOWN = 3; /* cards in each stack */
+  const card = (href, art, tag, title, i) => `
+    <a class="pj-card" href="${href}"${attrs(href)}>
+      <div class="pj-art">${art}</div>
+      <div class="pj-bar">
+        <span class="pj-num">${pad(i + 1)}</span>
+        <span class="pj-info"><span class="pj-tag">${tag}</span><span class="pj-name">${title}</span></span>
+        <span class="pj-view">View &#8599;</span>
+      </div>
+    </a>`;
+  const decks = {
+    works: projects.slice(0, SHOWN).map((p, i) => card(p.live, preview(p.live, p.title), p.tag, p.title, i)),
+    arts: artworks.slice(0, SHOWN).map((a, i) =>
+      card("arts.html", `<img src="${a.src}" alt="${a.title}" loading="lazy">`, a.category, a.title, i)),
+  };
 
-  render("[data-contact]", contactItems);
+  $$("[data-deck]").forEach((deck) => {
+    const stack = $(".pj-stack", deck);
+    stack.innerHTML = decks[deck.dataset.deck].join("");
+    const cards = $$(".pj-card", stack);
+    const total = cards.length;
+    let current = 0;
+    let busy = false;
 
-  /* Contact form: validate, then open the visitor's email app */
-  const form = $("#contactForm");
-  const status = $("#formStatus");
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    let valid = true;
-    $$("input, textarea", form).forEach((f) => {
-      const ok = f.checkValidity() && f.value.trim() !== "";
-      f.classList.toggle("is-invalid", !ok);
-      valid = valid && ok;
+    const place = () => {
+      cards.forEach((c, i) => {
+        const pos = (i - current + total) % total;
+        c.dataset.pos = pos;
+        c.tabIndex = pos ? -1 : 0;
+        c.setAttribute("aria-hidden", pos ? "true" : "false");
+      });
+      $(".pj-count", deck).innerHTML = `<b>${pad(current + 1)}</b> / ${pad(total)}`;
+    };
+
+    const go = (step) => {
+      if (busy || total < 2) return;
+      const next = (current + step + total) % total;
+      if (step < 0) { current = next; place(); return; }
+      busy = true;
+      const leaving = cards[current];
+      leaving.classList.add("is-leaving");
+      setTimeout(() => { current = next; place(); leaving.classList.remove("is-leaving"); busy = false; }, 280);
+    };
+
+    $$("[data-step]", deck).forEach((btn) => btn.addEventListener("click", () => go(Number(btn.dataset.step))));
+
+    let startX = null;
+    let swiped = false;
+    stack.addEventListener("pointerdown", (e) => { startX = e.clientX; swiped = false; });
+    stack.addEventListener("pointerup", (e) => {
+      if (startX === null) return;
+      const moved = e.clientX - startX;
+      startX = null;
+      if (Math.abs(moved) > 40) { swiped = true; go(moved < 0 ? 1 : -1); }
     });
-    if (!valid) { status.textContent = "Please fill in all fields with a valid email."; return; }
+    stack.addEventListener("click", (e) => { if (swiped) { e.preventDefault(); swiped = false; } });
+    stack.addEventListener("dragstart", (e) => e.preventDefault());
 
-    const { name, email, message } = Object.fromEntries(new FormData(form));
-    const to = contact.find((c) => c.href?.startsWith("mailto:")).text;
-    const subject = encodeURIComponent(`Portfolio message from ${name}`);
-    const body = encodeURIComponent(`${message}\n\n${name} (${email})`);
-    window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-    status.textContent = "Opening your email app to send the message.";
-    form.reset();
+    place();
   });
 
-  /* Typing role: types a word, holds, erases it, then moves to the next (loops) */
-  (() => {
-    const el = $("[data-typewriter]");
-    if (!el) return;
-    const out = $("[data-typed]", el);
-    const words = (el.dataset.words || "").split("|").map((w) => w.trim()).filter(Boolean);
-    if (!words.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const TYPE = 85, ERASE = 45, HOLD = 1700, GAP = 350;
-    let w = 0, i = 0, erasing = false;
-    out.textContent = "";
-
-    const tick = () => {
-      const word = words[w];
-      let wait;
-      if (!erasing) {
-        el.classList.add("is-typing");
-        out.textContent = word.slice(0, ++i);
-        if (i === word.length) { erasing = true; el.classList.remove("is-typing"); wait = HOLD; }
-        else wait = TYPE;
-      } else {
-        el.classList.add("is-typing");
-        out.textContent = word.slice(0, --i);
-        if (i === 0) { erasing = false; w = (w + 1) % words.length; el.classList.remove("is-typing"); wait = GAP; }
-        else wait = ERASE;
-      }
-      setTimeout(tick, wait);
-    };
-    setTimeout(tick, 600);
-  })();
+  render("[data-contact]", contactItems);
 
   fitPreviews();
   initReveal();

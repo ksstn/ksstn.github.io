@@ -6,80 +6,97 @@
   <meta name="description" content="Portfolio of Kristine Ann Maglinao, IT support and digital designer.">
   <title>Ksstn | Works</title>
   <link rel="icon" type="image/png" href="images/Logo-black.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Meddon&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/works.css">
 </head>
-
 <body>
   <header class="site-nav" id="siteNav">
     <nav class="navbar navbar-expand-lg container">
       <a class="navbar-brand" href="index.html" aria-label="KSSTN home">
-        <img src="images/logo.png" alt="" width="36" height="36">
-        <span>KSSTN</span>
+        <img src="images/Logo.png" alt="" width="36" height="36"><span>KSSTN</span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
               aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto" data-nav></ul>
-      </div>
+      <div class="collapse navbar-collapse" id="navMenu"><ul class="navbar-nav ms-auto" data-nav></ul></div>
     </nav>
   </header>
 
-  <main>
-    <section class="page-hero" id="top">
-      <div class="container page-hero-inner">
-        <span class="page-eyebrow" data-hero>The</span>
-        <h1 class="page-title" data-hero>Collection</h1>
+  <main class="wk">
+    <div class="wk-hero" id="top">
+      <p class="wk-kicker">Soft is not the brief.</p>
+      <h1 class="wk-title"><span class="wk-the">The</span><span class="wk-word">COLLECTION<i>&#10022;</i></span></h1>
+      <div class="wk-ribbons" aria-hidden="true">
+      <div class="wk-ribbon wk-white"><div class="wk-track" data-ribbon></div></div>
+      <div class="wk-ribbon wk-red"><div class="wk-track" data-ribbon></div></div>
       </div>
-    </section>
+    </div>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee-track" data-marquee></div></div>
+    <div class="wk-wrap">
+      <div class="wk-intro">
+        <div>
+          <p class="wk-eyebrow">Portfolio / Selected projects</p>
+          <h2>Selected <em>work.</em><sup>&#10035;</sup></h2>
+        </div>
+        <aside>
+          <p class="wk-eyebrow">Precise pixels / Bold ideas</p>
+          <p>Digital experiences, distinctive identities, with absolutely no interest in blending in.</p>
+        </aside>
+      </div>
 
-    <div class="container">
-      <section class="collection reveal" id="collection" aria-labelledby="collectionTitle">
-        <header class="collection-head">
-          <div>
-            <span class="eyebrow">Portfolio / Selected projects</span>
-            <h2 class="collection-title" id="collectionTitle">Selected work</h2>
-          </div>
-          <span class="collection-count" data-count></span>
-        </header>
+      <div class="wk-bar">
+        <div class="wk-filters" role="group" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true">All work <small>04</small></button>
+          <button type="button" data-filter="digital" aria-pressed="false">Digital design</button>
+          <button type="button" data-filter="art" aria-pressed="false">Art &amp; identity</button>
+        </div>
+        <span>04 projects. Zero half-measures.</span>
+      </div>
 
-        <div class="project-list" data-projects></div>
+      <div class="wk-grid" data-grid></div>
 
-        <footer class="collection-foot">
-          <span class="eyebrow-muted">Project archive</span>
-          <nav class="pagination" data-pagination aria-label="Project pages"></nav>
-        </footer>
-      </section>
+      <div class="wk-end"><span>End of collection. Not the ambition.</span><a href="#top">Back to top <i class="bi bi-arrow-up"></i></a></div>
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="wk-foot">
     <div class="marquee marquee-red" aria-hidden="true"><div class="marquee-track" data-marquee></div></div>
-    <div class="container text-center">
-      <p class="footer-name">Kristine Ann Maglinao</p>
-      <ul class="footer-nav" data-nav-footer></ul>
-      <div class="footer-bar">
-        <span>&copy; <span data-year>2025</span> ksstn All rights reserved</span>
-        <span class="footer-share">Share <i class="footer-line"></i><span class="socials" data-socials></span></span>
-        <a href="https://ksstn.github.io">ksstn.github.io</a>
+    <div class="wk-wrap">
+      <div class="wk-cta">
+        <div><p>Have something in mind?</p><button type="button" class="wk-talk" data-open aria-haspopup="dialog">Let&rsquo;s make it iconic. &#8599;</button></div>
+        <div class="wk-sign"><strong>Kristine Maglinao</strong><p>Designer. Developer. Never ordinary.</p></div>
+      </div>
+      <div class="wk-legal">
+        <span>&copy; <span data-year>2026</span> KSSTN. Made with intention.</span>
+        <button type="button" data-share><i class="bi bi-copy"></i> <span>Share the collection</span> <i class="bi bi-arrow-up-right"></i></button>
+        <span>Based in creativity. Available worldwide.</span>
       </div>
     </div>
   </footer>
 
+  <dialog class="wk-modal" data-modal data-lenis-prevent aria-labelledby="modalTitle">
+    <div class="wk-modal-in">
+    <button type="button" class="wk-close" data-close aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    <p class="wk-eyebrow">Let&rsquo;s get to work</p>
+    <h2 id="modalTitle">Kristine <em>Maglinao.</em></h2>
+    <p class="wk-lead">Seeking opportunities to grow.</p>
+    <p>Currently seeking a <strong>500-hour internship</strong> where I can apply my skills and grow professionally. Open to hybrid or on-site work, preferably within or near <strong>Santo Tomas, Batangas</strong>.</p>
+    <ul class="wk-roles"><li>UI/UX Designer</li><li>Data Analyst</li><li>IT Support</li></ul>
+    <ul class="wk-contact" data-wk-contact></ul>
+    <div class="socials" data-socials></div>
+    </div>
+  </dialog>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-          integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-          crossorigin="anonymous"></script>
+          integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script src="js/works.js"></script>

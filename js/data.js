@@ -65,10 +65,10 @@ window.SITE = {
     ]},
   ],
   services: [
-    { icon: "bi-vector-pen", title: "UI & UX Designing", text: "I design clean and creative interfaces focused on usability and visual appeal." },
+    { icon: "bi-vector-pen", title: "UI/UX Designing", text: "I design clean and creative interfaces focused on usability and visual appeal." },
     { icon: "bi-code-slash", title: "Web Development", text: "I build responsive, user-friendly websites with HTML, CSS, JavaScript, and Bootstrap." },
-    { icon: "bi-bar-chart-line", title: "Data Analytics & BI", text: "I turn raw data into clear dashboards and reports that support better decisions." },
     { icon: "bi-phone", title: "Mobile Development", text: "I develop Android apps with Kotlin and Android Studio, built for smooth everyday use." },
+    { icon: "bi-bar-chart-line", title: "Data Analytics & BI", text: "I turn raw data into clear dashboards and reports that support better decisions." },
     { icon: "bi-headset", title: "IT Support", text: "I resolve technical issues, stabilize workflows, and keep systems running smoothly." },
   ],
   /* Used by the home page (first 3) and the works page (all, paginated) */

@@ -1,0 +1,151 @@
+/* ==========================================================
+   Contacts (css/contact.css)
+   Load after css/about-tools.css.
+   Every size is "design px x --u", measured from a 1778px-wide design,
+   so the whole section scales as one piece.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;900&display=swap");
+
+#contacts {
+  --u: calc(min(100vw / 1778, 1.08px) * .90); /* .90 = overall size */
+  --ct-red: #a60c0c;
+  --ct-white: #faf7f0;
+  font-family: "Inter", system-ui, sans-serif;
+}
+#contacts *, #contacts *::before, #contacts *::after { box-sizing: border-box; }
+#contacts h2, #contacts h3, #contacts p, #contacts ul { margin: 0; padding: 0; }
+#contacts ul { list-style: none; }
+
+#contacts .container {
+  width: calc(1524 * var(--u));
+  max-width: none;
+  margin: 0 0 0 calc(50% - 777 * var(--u)); /* 112px left, as in the design */
+  padding: 0;
+}
+
+#contacts .sec-label {
+  display: block;
+  margin: 0 0 calc(74 * var(--u));
+  padding: 0;
+  font: 400 calc(30 * var(--u))/1 "Inter", system-ui, sans-serif;
+  letter-spacing: .4em;
+  text-transform: uppercase;
+  color: var(--ct-red);
+}
+
+#contacts .ct-grid {
+  display: grid;
+  grid-template-columns: calc(690 * var(--u)) calc(834 * var(--u));
+  align-items: start;
+}
+
+/* ---------- Left: heading, details, socials ---------- */
+#contacts .ct-left { display: flex; flex-direction: column; }
+#contacts .ct-title {
+  font: 900 calc(96 * var(--u))/calc(100 * var(--u)) "Inter", system-ui, sans-serif;
+  letter-spacing: -.055em;
+  color: var(--ct-white);
+  margin-top: calc(2 * var(--u));
+}
+#contacts .ct-work {
+  display: block;
+  font-size: calc(160 * var(--u));
+  line-height: calc(165 * var(--u));
+  letter-spacing: -.065em;
+  color: var(--ct-red);
+}
+
+#contacts .ct-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(26 * var(--u));
+  margin-top: calc(73 * var(--u));
+  padding-left: calc(18 * var(--u));
+}
+#contacts .ct-list li {
+  display: flex;
+  align-items: center;
+  gap: calc(31 * var(--u));
+  height: calc(48 * var(--u));
+  font: 400 calc(30 * var(--u))/1.4 "Inter", system-ui, sans-serif;
+  color: #fff;
+}
+/* order: location, email, phone */
+#contacts .ct-list li:has(a[href^="mailto:"], .bi-envelope) { order: 1; }
+#contacts .ct-list li:has(a[href^="tel:"], .bi-telephone) { order: 2; }
+#contacts .ct-list i { flex: none; width: 1em; font-size: calc(30 * var(--u)); line-height: 1; color: #fff; }
+#contacts .ct-list a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+#contacts .ct-list a:hover { color: #ff5a5a; }
+
+#contacts .ct-left .socials {
+  display: flex;
+  gap: calc(30 * var(--u));
+  margin-top: calc(52 * var(--u));
+  padding-left: calc(18 * var(--u));
+  font-size: calc(47 * var(--u));
+  line-height: 1;
+}
+#contacts .ct-left .socials a { display: block; margin: 0; padding: 0; color: #fff; font-size: inherit; transition: color .25s, transform .25s; }
+#contacts .ct-left .socials i { display: block; font-size: inherit; }
+#contacts .ct-left .socials a:hover { color: #ff3b3b; transform: translateY(-3px); }
+
+/* ---------- Right: light "seeking opportunities" card ---------- */
+#contacts .ct-card {
+  min-height: calc(740 * var(--u));
+  padding: calc(52 * var(--u)) calc(42 * var(--u)) calc(22 * var(--u));
+  background: #e8e8e8;
+  border-radius: calc(12 * var(--u));
+}
+#contacts .ct-card-title {
+  font: 900 calc(65 * var(--u))/calc(64 * var(--u)) "Inter", system-ui, sans-serif;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  color: #252525;
+}
+#contacts .ct-card-title span { color: var(--ct-red); }
+#contacts .ct-card-text {
+  margin-top: calc(39 * var(--u));
+  font: 400 calc(30 * var(--u))/calc(48.4 * var(--u)) "Inter", system-ui, sans-serif;
+  letter-spacing: .0215em;
+  color: #252525;
+}
+#contacts .ct-card-text strong { font-weight: 700; color: var(--ct-red); }
+#contacts .ct-roles-label {
+  margin-top: calc(31 * var(--u));
+  font: 400 calc(25 * var(--u))/calc(32 * var(--u)) "Inter", system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ct-red);
+}
+#contacts .ct-roles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(17 * var(--u)) calc(20 * var(--u));
+  margin-top: calc(19 * var(--u));
+}
+#contacts .ct-roles li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(300 * var(--u));
+  height: calc(55 * var(--u));
+  font: 400 calc(25 * var(--u))/1 "Inter", system-ui, sans-serif;
+  letter-spacing: .13em;
+  color: var(--ct-red);
+  border: 1px solid #b9b9b9;
+  border-radius: calc(12 * var(--u));
+  transition: background .25s, color .25s;
+}
+#contacts .ct-roles li:hover { background: var(--ct-red); color: #fff; }
+
+/* Small screens: stack the card under the contact details */
+@media (max-width: 899.98px) {
+  #contacts { --u: .45px; }
+  #contacts .container { width: 100%; max-width: 460px; margin: 0 auto; padding: 0 20px; }
+  #contacts .ct-grid { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  #contacts .ct-list li { overflow-wrap: anywhere; }
+  #contacts .ct-card { min-height: 0; padding: 24px 20px; }
+  #contacts .ct-card-title { font-size: clamp(19.8px, 5.9vw, 27px); line-height: 1.05; }
+  #contacts .ct-card-text { letter-spacing: .01em; }
+}

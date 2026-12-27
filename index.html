@@ -9,13 +9,15 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@200;300;400;500&family=Sixtyfour&family=Roboto+Condensed:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@200;300;400;500&family=Sixtyfour&family=Roboto+Condensed:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/about-tools.css">
   <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/contact.css">
   <link rel="stylesheet" href="css/splash.css">
 
   <!-- Show the splash on a fresh load or a page reload, but skip it when arriving from another page of this site (nav bar clicks, back/forward) -->
@@ -68,116 +70,157 @@
 
   <main>
     <!-- Hero -->
-    <section class="hero" id="home">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="hero-tagline" data-hero>
-            DESIGN WITH PURPOSE.<br><br>
-            Creating digital experiences<br>where creativity meets functionality.
-          </p>
-          <div class="hero-main">
-            <h1 class="hero-title" data-hero style="font-family:'Bruno Ace SC',sans-serif;font-weight:700;font-size:clamp(2.25rem,8vw,96px)">UI/UX &amp; Graphics<br>Designer</h1>
-            <a class="btn-outline-red" href="#contacts" data-hero>Contact me</a>
-          </div>
-        </div>
-        <img class="hero-photo" data-hero src="images/profile/hero.png" alt="Portrait of Kristine Ann Maglinao">
+    <section id="home" class="hr">
+      <img class="hr-photo" data-hero src="images/profile/hero.png" alt="Portrait of Kristine Ann Maglinao">
+
+      <div class="hr-copy" data-hero>
+        <span class="hr-label">Design with purpose</span>
+        <h1 class="hr-title">I design <span>bold digital</span><br>experiences that make<br><span>every detail speak.</span></h1>
+        <div class="hr-socials" data-socials></div>
+        <a class="hr-btn" href="files/Kristine Ann Maglinao CV.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
       </div>
+
+      <div class="hr-ribbon hr-ribbon-white" aria-hidden="true"><div class="marquee-track" data-marquee></div></div>
+      <div class="hr-ribbon hr-ribbon-red" aria-hidden="true"><div class="marquee-track" data-marquee></div></div>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee-track" data-marquee></div></div>
-
     <!-- About -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="sec-label">About</span>
-          <h2 class="sec-title">Hey there, it&rsquo;s me!</h2>
-        </div>
-        <div class="about-wrap reveal">
-          <div class="about-media">
-            <img src="images/profile/me.jpeg" alt="Kristine Ann Maglinao" loading="lazy">
-          </div>
-          <div class="about-card">
-            <h3 class="about-card-name">Kristine Ann Maglinao</h3>
-            <p class="about-card-role" data-typewriter data-words="UI/UX Designer|Logo Designer|IT Support|Data Analyst"
-               aria-label="Aspiring UI/UX Designer, Logo Designer, IT Support, Data Analyst">
-              <span aria-hidden="true">Aspiring </span><span class="typed" data-typed aria-hidden="true">UI/UX Designer</span><span class="type-cursor" aria-hidden="true"></span>
-            </p>
-            <p class="about-card-text">
-              I&rsquo;m a 4th-year Information Technology student at Polytechnic University of the
-              Philippines &ndash; Sto. Tomas. I&rsquo;m passionate about UI/UX and graphic design, with a
-              focus on creating clean, engaging, and user-centered digital experiences. I enjoy turning
-              ideas into visually meaningful designs while continuously learning and exploring new
-              creative possibilities.
-            </p>
-            <ul class="about-card-contact" data-about-contact></ul>
-          </div>
-        </div>
-        <hr class="sec-divider">
+    <section id="about" class="ab">
+      <div class="ab-head reveal">
+        <span class="ab-label">About</span>
+        <h2 class="ab-title">Hey there, <span class="ab-script">it&rsquo;s me!</span></h2>
       </div>
+
+      <div class="ab-body reveal">
+        <img class="ab-photo" src="images/profile/kristine_maglinao_DP.png" alt="Kristine Ann Maglinao" loading="lazy">
+        <div class="ab-copy">
+          <h3 class="ab-headline">Designed with<br><span>intention.</span><br>Made to <span>stand out.</span></h3>
+          <p class="ab-text">I am <span class="ab-name">Kristine Ann Maglinao</span>, a 4th-year Information Technology student at Polytechnic University of the Philippines &ndash; Sto. Tomas. Passionate about UI/UX and graphic design, I create clean, thoughtful, and user-centered digital experiences. I believe good design goes beyond aesthetics&mdash;it communicates ideas with purpose. Always learning, creating, and finding new ways to turn ideas into meaningful designs.</p>
+          <ul class="ab-tags">
+            <li>Batangas, Philippines</li>
+            <li>Seeking Internship</li>
+          </ul>
+        </div>
+      </div>
+
+      <svg class="ab-blob" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="abFill" x1="0" y1="0" x2="1" y2=".5">
+            <stop offset=".08" stop-color="#9d1010"/><stop offset=".65" stop-color="#242424"/>
+          </linearGradient>
+          <filter id="abRough" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency=".14" numOctaves="3" seed="4"/>
+            <feDisplacementMap in="SourceGraphic" scale="7"/>
+          </filter>
+        </defs>
+        <circle cx="100" cy="100" r="96" fill="url(#abFill)" filter="url(#abRough)"/>
+      </svg>
     </section>
 
     <!-- Tools -->
-    <section class="section" id="tools">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="sec-label">Stack</span>
-          <h2 class="sec-title">Tools &amp; Technologies</h2>
-        </div>
-        <div class="stack-grid reveal" data-tools></div>
-        <hr class="sec-divider">
+    <section id="tools" class="st">
+      <div class="reveal">
+        <span class="ab-label">Stack</span>
+        <h2 class="ab-title">Tools <span class="st-amp">&amp;</span> Technologies</h2>
       </div>
+      <div class="stack-grid reveal" data-tools></div>
     </section>
 
     <!-- Services -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="sec-label">Services</span>
-          <h2 class="sec-title">What I do</h2>
+    <section id="services">
+      <div class="vstrip vstrip-white" aria-hidden="true"><div class="vstrip-track" data-vstrip></div></div>
+      <div class="vstrip vstrip-red" aria-hidden="true"><div class="vstrip-track" data-vstrip></div></div>
+
+      <div class="svc-wrap">
+        <div class="reveal">
+          <span class="svc-label">Services</span>
+          <p class="svc-ask">What can <span class="svc-script">I</span> create <span class="svc-script">for you</span></p>
+          <h2 class="svc-heading">Creative Services,<span>Thoughtful Solutions.</span></h2>
         </div>
-        <div class="svc-grid" data-services></div>
-        <hr class="sec-divider">
+        <ol class="svc-list" data-services></ol>
       </div>
     </section>
 
-    <!-- Featured works -->
-    <section class="section" id="works">
-      <div class="container">
-        <h2 class="section-title reveal">Featured Works</h2>
-        <p class="section-sub reveal">Selected explorations in web design &amp; development.</p>
-        <div class="row g-4" data-works></div>
+    <!-- Projects -->
+    <section id="works">
+      <div class="pj-stage">
+        <svg class="pj-blob" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="pjFill" x1="0" y1="0" x2="1" y2="0">
+              <stop offset=".08" stop-color="#9d1010"/><stop offset=".55" stop-color="#242424"/>
+            </linearGradient>
+            <filter id="pjRough" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency=".14" numOctaves="3" seed="4"/>
+              <feDisplacementMap in="SourceGraphic" scale="7"/>
+            </filter>
+          </defs>
+          <circle cx="100" cy="100" r="95" fill="url(#pjFill)" filter="url(#pjRough)"/>
+        </svg>
+
+        <div class="pj-row pj-row-works">
+          <div class="pj-copy reveal">
+            <span class="pj-label">Projects</span>
+            <p class="pj-ask">Works <span class="pj-amp">&amp;</span> Arts</p>
+            <h2 class="pj-title"><span>Work</span><br>that<br>gets <span>shit</span><br>done.</h2>
+            <a class="pj-all" href="works.html">View all works &#8599;</a>
+          </div>
+          <div class="pj-deck reveal" data-deck="works" role="group" aria-roledescription="carousel" aria-label="Featured works">
+            <div class="pj-stack"></div>
+            <div class="pj-nav">
+              <span class="pj-count" aria-live="polite"></span>
+              <div class="pj-arrows">
+                <button type="button" class="pj-btn" data-step="-1" aria-label="Previous work"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="pj-btn" data-step="1" aria-label="Next work"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pj-row pj-row-arts">
+          <div class="pj-deck reveal" data-deck="arts" role="group" aria-roledescription="carousel" aria-label="Featured arts">
+            <div class="pj-stack"></div>
+            <div class="pj-nav">
+              <span class="pj-count" aria-live="polite"></span>
+              <div class="pj-arrows">
+                <button type="button" class="pj-btn" data-step="-1" aria-label="Previous art"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="pj-btn" data-step="1" aria-label="Next art"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="pj-copy reveal">
+            <h2 class="pj-title"><span>Art</span><br>with<br><span>attitude.</span></h2>
+            <a class="pj-all" href="arts.html">View all arts &#8599;</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Contacts -->
     <section class="section" id="contacts">
       <div class="container">
-        <h2 class="section-title reveal">Contacts</h2>
-        <div class="row g-5">
-          <div class="col-md-6 reveal">
-            <p class="muted">Have a question?<br>Feel free to contact me!</p>
-            <ul class="contact-list" data-contact></ul>
+        <span class="sec-label reveal">Contacts</span>
+        <div class="ct-grid">
+          <div class="ct-left reveal">
+            <h2 class="ct-title">Let&rsquo;s Get<br>to<br><span class="ct-work">Work.</span></h2>
+            <ul class="ct-list" data-contact></ul>
             <div class="socials" data-socials></div>
           </div>
-          <div class="col-md-6 reveal">
-            <form id="contactForm" novalidate>
-              <div class="field">
-                <label class="visually-hidden" for="name">Name</label>
-                <input id="name" name="name" type="text" placeholder="Name" autocomplete="name" required>
-              </div>
-              <div class="field">
-                <label class="visually-hidden" for="email">Email</label>
-                <input id="email" name="email" type="email" placeholder="Email" autocomplete="email" required>
-              </div>
-              <div class="field">
-                <label class="visually-hidden" for="message">Message</label>
-                <textarea id="message" name="message" rows="5" placeholder="Message" required></textarea>
-              </div>
-              <button class="btn-outline-red" type="submit">Send message</button>
-              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-            </form>
-          </div>
+
+          <aside class="ct-card reveal" aria-label="Currently seeking opportunities">
+            <h3 class="ct-card-title">Seeking <span>Opportunities</span><br>to <span>Grow.</span></h3>
+            <p class="ct-card-text">
+              Currently seeking a <strong>500-hour internship opportunity</strong> where I can apply my
+              skills, gain hands-on experience, and grow professionally. I&rsquo;m open to
+              <strong>hybrid or on-site opportunities</strong>, preferably within or near
+              <strong>Santo Tomas, Batangas</strong>. Ready to learn, contribute, and get to work!
+            </p>
+            <p class="ct-roles-label">Roles:</p>
+            <ul class="ct-roles">
+              <li>UI/UX Designer</li>
+              <li>Data Analyst</li>
+              <li>IT Support</li>
+            </ul>
+          </aside>
         </div>
       </div>
     </section>
